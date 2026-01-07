@@ -16,6 +16,22 @@ const recentActivity = ref([
 ]);
 
 const progressValue = ref(65);
+
+const suggestions = [
+  "What are the latest trends in AI?",
+  "How does machine learning work?",
+  "Explain quantum computing",
+  "Best practices for React development",
+  "Tell me about TypeScript benefits",
+  "How to optimize database queries?",
+  "What is the difference between SQL and NoSQL?",
+  "Explain cloud computing basics",
+];
+
+function handleSuggestionClick(suggestion: string) {
+  // eslint-disable-next-line no-console
+  console.log("Selected suggestion:", suggestion);
+}
 </script>
 
 <template>
@@ -60,7 +76,6 @@ const progressValue = ref(65);
           <div>
             <div class="flex justify-between mb-2">
               <span class="text-sm font-medium">Team Velocity</span>
-              <span class="text-sm text-gray-500">78%</span>
             </div>
             <UProgress :model-value="78" size="md" color="success" />
           </div>
@@ -122,5 +137,89 @@ const progressValue = ref(65);
         <UButton icon="i-heroicons-question-mark-circle" color="neutral">Help</UButton>
       </div>
     </UCard>
+
+    <!-- Shadcn Components Section -->
+    <div class="space-y-6">
+      <h2 class="text-2xl font-bold">Shadcn Components</h2>
+
+      <!-- Shadcn Button Examples -->
+      <div class="flex flex-wrap gap-3">
+        <ShButton>Default Button</ShButton>
+        <ShButton variant="secondary">Secondary</ShButton>
+        <ShButton variant="destructive">Destructive</ShButton>
+        <ShButton variant="outline">Outline</ShButton>
+        <ShButton variant="ghost">Ghost</ShButton>
+        <ShButton variant="link">Link</ShButton>
+      </div>
+
+      <!-- Shadcn Button Sizes -->
+      <div class="flex items-center gap-3">
+        <ShButton size="sm">Small</ShButton>
+        <ShButton size="default">Default</ShButton>
+        <ShButton size="lg">Large</ShButton>
+        <ShButton size="icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </ShButton>
+      </div>
+
+      <!-- Shadcn Input -->
+      <div class="max-w-md">
+        <label class="text-sm font-medium mb-2 block">Shadcn Input</label>
+        <ShInput placeholder="Enter text..." />
+      </div>
+
+      <!-- Shadcn Textarea -->
+      <div class="max-w-md">
+        <label class="text-sm font-medium mb-2 block">Shadcn Textarea</label>
+        <ShTextarea placeholder="Enter longer text..." />
+      </div>
+
+      <!-- Shadcn Dialog -->
+      <div>
+        <ShDialog>
+          <ShDialogTrigger as-child>
+            <ShButton variant="outline">Open Dialog</ShButton>
+          </ShDialogTrigger>
+          <ShDialogContent>
+            <ShDialogHeader>
+              <ShDialogTitle>Dialog Title</ShDialogTitle>
+              <ShDialogDescription>
+                This is a shadcn dialog component. You can put any content here.
+              </ShDialogDescription>
+            </ShDialogHeader>
+            <div class="py-4">
+              <p>This is the dialog content area.</p>
+            </div>
+            <ShDialogFooter>
+              <ShButton variant="outline">Cancel</ShButton>
+              <ShButton>Confirm</ShButton>
+            </ShDialogFooter>
+          </ShDialogContent>
+        </ShDialog>
+      </div>
+    </div>
+
+    <div class="h-[242px]">
+      <AiSuggestions>
+        <AiSuggestion
+          v-for="suggestion in suggestions"
+          :key="suggestion"
+          :suggestion="suggestion"
+          @click="handleSuggestionClick"
+        />
+      </AiSuggestions>
+    </div>
   </div>
 </template>
